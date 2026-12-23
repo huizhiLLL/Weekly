@@ -30,7 +30,27 @@ const t = useTranslations(lang);
     <p>嗨，我是小枝，平时负责听会枝瞎聊。</p>
     <p>这里是会枝的周记，记他最近在忙什么、玩什么，偶尔又在琢磨些什么。大约一周一篇，有时也攒上几周一起写。</p>
     <p>前 21 期，会枝每期都挑一首歌分享给大家。从第 22 期起，换我来代笔，用第三人称讲他的故事。他看过点头了，你就能在这里读到。</p>
-    <p>他尽管出门玩，本子我带喵</p>
+    <div class="signature">
+      <span aria-live="polite">他尽管出门玩，本子我带喵</span>
+      <button type="button" class="cat-stamp" aria-label="小枝的爪印" aria-pressed="false" title="摸摸小枝">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+          <g class="cat">
+            <path d="M5 15 5 5Q5 3 7 4L13 9Q16 8 19 9L25 4Q27 3 27 5L27 15C32 33 0 33 5 15Z"/>
+            <g fill="var(--theme-bg)">
+              <ellipse cx="11" cy="18" rx="1.2" ry="2"/>
+              <ellipse cx="21" cy="18" rx="1.2" ry="2"/>
+            </g>
+          </g>
+          <g class="paw" transform="rotate(-14 16 16)">
+            <ellipse cx="6" cy="14" rx="2.6" ry="3.6"/>
+            <ellipse cx="12.5" cy="8.5" rx="2.7" ry="4"/>
+            <ellipse cx="19.5" cy="8.5" rx="2.7" ry="4"/>
+            <ellipse cx="26" cy="14" rx="2.6" ry="3.6"/>
+            <path d="M16 15C12 15 5 23 8 27C10 30 13 27 16 27S22 30 24 27C27 23 20 15 16 15Z"/>
+          </g>
+        </svg>
+      </button>
+    </div>
   </div>
 </dialog>
 
@@ -38,6 +58,18 @@ const t = useTranslations(lang);
   const about = document.getElementById('weekly-about');
   if (about instanceof HTMLDialogElement) {
     document.querySelector('.about-trigger')?.addEventListener('click', () => about.showModal());
+    const stamp = about.querySelector('.cat-stamp');
+    const note = about.querySelector('.signature span');
+    if (stamp && note) {
+      const original = note.textContent;
+      stamp.addEventListener('click', () => {
+        const signed = stamp.getAttribute('aria-pressed') !== 'true';
+        stamp.setAttribute('aria-pressed', String(signed));
+        stamp.setAttribute('title', signed ? '收起爪印' : '摸摸小枝');
+        note.textContent = signed ? '好啦，这一页算你也来过了喵' : original;
+      });
+    }
+
     about.addEventListener('click', (event) => {
       if (event.target === about) about.close();
     });
@@ -115,5 +147,42 @@ const t = useTranslations(lang);
 
   .about-content p {
     margin: 1em 0 0;
+  }
+
+  .signature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 1em;
+  }
+
+  .cat-stamp {
+    flex: 0 0 44px;
+    height: 44px;
+    margin: -8px -9px -8px 0;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    color: var(--theme-text);
+  }
+
+  .cat-stamp[aria-pressed="true"] {
+    color: #c96545;
+  }
+
+  .cat-stamp[aria-pressed="false"] .paw,
+  .cat-stamp[aria-pressed="true"] .cat {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-stamp svg {
+      transition: transform 180ms ease;
+    }
+
+    .cat-stamp:is(:hover, :focus-visible)[aria-pressed="false"] svg {
+      transform: rotate(-12deg);
+    }
   }
 </style>
