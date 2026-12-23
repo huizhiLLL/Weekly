@@ -56,7 +56,7 @@ import SearchIcon from './SearchIcon.astro';
           dialog.showModal();
 
           animate(
-            'dialog',
+            dialog,
             {
               clipPath: ['polygon(0 0, 100% 0, 100% -200%, -200% -200%)', 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)'],
               opacity: [0, 1],
@@ -81,7 +81,7 @@ import SearchIcon from './SearchIcon.astro';
         document.addEventListener('astro:after-swap', closeModal);
 
         window.addEventListener('keydown', (e) => {
-          if (e.key === '/' && !dialog.open) {
+          if (e.key === '/' && !document.querySelector('dialog[open]')) {
             openModal(e);
             e.preventDefault();
           }
