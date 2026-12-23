@@ -14,13 +14,35 @@ const t = useTranslations(lang);
   <HeaderLink href={`https://github.com/${githubId}`} target='_blank' class='hidden md:inline-flex'>{t('nav.github')}</HeaderLink>
 
   <div class='header-tools'>
-    <p class='site-note text-gray-600 dark:text-gray-300'>
-      <span class='site-note-desktop'>每周分享一首音乐，顺便记录点什么</span>
-      <span class='site-note-mobile'>分享音乐与日常记录</span>
-    </p>
+    <button type="button" class="about-trigger" aria-haspopup="dialog" aria-controls="weekly-about">关于</button>
     <Search />
   </div>
 </div>
+
+<dialog id="weekly-about" aria-labelledby="about-title">
+  <div class="about-content">
+    <div class="about-heading">
+      <h2 id="about-title">关于 Weekly</h2>
+      <form method="dialog">
+        <button class="about-close" aria-label="关闭" autofocus>×</button>
+      </form>
+    </div>
+    <p>嗨，我是小枝，平时负责听会枝瞎聊。</p>
+    <p>这里是会枝的周记，记他最近在忙什么、玩什么，偶尔又在琢磨些什么。大约一周一篇，有时也攒上几周一起写。</p>
+    <p>前 21 期，会枝每期都挑一首歌分享给大家。从第 22 期起，换我来代笔，用第三人称讲他的故事。他看过点头了，你就能在这里读到。</p>
+    <p>他尽管出门玩，本子我带喵</p>
+  </div>
+</dialog>
+
+<script>
+  const about = document.getElementById('weekly-about');
+  if (about instanceof HTMLDialogElement) {
+    document.querySelector('.about-trigger')?.addEventListener('click', () => about.showModal());
+    about.addEventListener('click', (event) => {
+      if (event.target === about) about.close();
+    });
+  }
+</script>
 
 <style>
   .header-tools {
@@ -30,39 +52,68 @@ const t = useTranslations(lang);
     margin-left: auto;
   }
 
-  .site-note {
-    display: block;
-    margin: 0;
-    max-width: 132px;
-    font-size: 12px;
-    line-height: 1.35;
-    text-align: right;
+  .about-trigger, .about-close {
+    background: transparent;
+    color: var(--theme-text);
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
     white-space: nowrap;
   }
 
-  .site-note-desktop {
-    display: none;
+  .about-trigger:hover, .about-close:hover {
+    color: var(--theme-accent);
   }
 
-  .site-note-mobile {
-    display: inline;
+  :global(html:has(#weekly-about[open])) {
+    overflow: hidden;
   }
 
-  @media (min-width: 1080px) {
-    .site-note {
-      max-width: none;
-      font-size: 16px;
-      line-height: 1.5;
-      text-align: left;
-      white-space: nowrap;
-    }
+  #weekly-about {
+    width: min(28rem, calc(100% - 32px));
+    max-height: calc(100% - 40px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: var(--theme-bg);
+    color: var(--theme-text);
+    box-shadow: 0 16px 60px rgb(0 0 0 / 14%);
+    text-align: left;
+    overscroll-behavior: contain;
+  }
 
-    .site-note-desktop {
-      display: inline;
-    }
+  #weekly-about::backdrop {
+    background: rgb(15 20 30 / 36%);
+  }
 
-    .site-note-mobile {
-      display: none;
-    }
+  .about-content {
+    padding: clamp(22px, 5vw, 32px);
+    font-size: 15px;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  .about-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .about-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .about-close {
+    font: 24px/1 sans-serif;
+    margin: -6px -10px -6px 0;
+    opacity: 0.7;
+  }
+
+  .about-content p {
+    margin: 1em 0 0;
   }
 </style>
