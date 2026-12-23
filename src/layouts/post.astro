@@ -270,8 +270,16 @@ const giscusTheme = `${Astro.url.origin}/styles/giscus-light.css`;
       .heti h1.content-title:first-child {
         margin-block-start: 16px !important;
         margin-bottom: 24px;
-        font-size: 32px;
-        line-height: 1;
+        font-size: clamp(22px, 6.2vw, 26px);
+        line-height: 1.25;
+      }
+
+      .content-title .post-title-text {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
       }
 
       .content-title .content-logo {
@@ -355,7 +363,7 @@ const giscusTheme = `${Astro.url.origin}/styles/giscus-light.css`;
           <a class='content-logo pswp-ignore inline-block md:hidden visible' href={translatePath('/')} aria-label={SITE.title}
             ><AstroLogo size={40} class='pswp-ignore' />
           </a>
-          <span data-pagefind-meta='title' class='leading-tight flex-1 min-w-0 truncate'>
+          <span data-pagefind-meta='title' class='post-title-text leading-tight flex-1 min-w-0 truncate'>
             <span class='hidden md:inline'>{numberPrefix}{titleSeparator}</span>{displayTitle}
           </span>
           <ReaderModeToggle />
