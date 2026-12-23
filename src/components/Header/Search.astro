@@ -7,7 +7,7 @@ import SearchIcon from './SearchIcon.astro';
   <button
     data-open-modal
     disabled
-    class='flex items-center justify-center rounded-full gap-1 search-icon !bg-gray-100 dark:!bg-gray-800 !text-gray-600 dark:!text-gray-400 hover:!text-gray-900 dark:hover:!text-gray-200'
+    class='flex items-center justify-center rounded-full gap-1 search-icon'
     title='输入/进行搜索'
     aria-label='Search'
   >
@@ -179,8 +179,19 @@ import SearchIcon from './SearchIcon.astro';
     box-shadow: none;
   }
 
-  .search-icon {
-    outline: none;
+  .site-search .search-icon:is(:hover, :focus-visible) {
+    color: var(--theme-accent);
+    opacity: 1;
+  }
+
+  .site-search .search-icon:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+
+  .site-search .search-icon {
+    color: var(--theme-text);
+    background: transparent;
     height: 36px;
     min-height: 36px;
     width: 36px;

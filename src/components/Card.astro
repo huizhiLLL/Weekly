@@ -1,5 +1,5 @@
 ---
-import { parseTitle, toNumericUrl } from '@/util';
+import { extractTitlePart, getSlugParts, toNumericUrl } from '@/util';
 
 export interface Props {
   post: {
@@ -19,13 +19,11 @@ export interface Props {
 }
 
 const { post, priority = false, isLCP = false } = Astro.props;
-import { getLangFromUrl } from '../i18n/utils';
-const lang = getLangFromUrl(Astro.url);
-
 const legacySlug = post.frontmatter?.legacySlug;
 const issueTitle = post.frontmatter?.issueTitle;
 const link = post.frontmatter?.numericUrl ?? toNumericUrl(post.url);
-const title = parseTitle(link, legacySlug, issueTitle, lang);
+const { numberPart, name } = getSlugParts(legacySlug ?? extractTitlePart(link));
+const title = name || issueTitle || '未命名';
 const { description, date } = post.frontmatter;
 const sourceImage = post.frontmatter.image;
 const image = !sourceImage || sourceImage.endsWith('/icon-144.png') ? '/assets/1.svg' : sourceImage;
@@ -67,29 +65,24 @@ const transitionName = `post-cover-${link.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
       data-src={cardImage}
       width='640'
       height='384'
-      alt={title}
+      alt=''
       loading={priority ? 'eager' : 'lazy'}
       decoding='async'
       fetchpriority={isLCP ? 'high' : 'auto'}
       class='card-image card-image-full block w-full h-full object-cover'
     />
     <noscript>
-      <img src={cardImage} width='640' height='384' alt={title} class='block w-full h-full object-cover' />
+      <img src={cardImage} width='640' height='384' alt='' class='block w-full h-full object-cover' />
     </noscript>
   </span>
-  <div class='card-meta w-full flex justify-between items-baseline leading-tight'>
-    <div
-      class='text-gray-800 dark:text-gray-200 font-semibold md:text-base text-base overflow-hidden text-ellipsis whitespace-nowrap flex-1 mr-4 min-w-0'
-    >
-      {title}
-    </div>
-    <time class='text-grey-darker text-gray-600 dark:text-gray-300 md:text-sm text-sm flex-shrink-0' datetime={date}>
-      {date}
-    </time>
+  <div class="card-meta">
+    <span class="issue">第 {numberPart} 期</span>
+    <time datetime={date.replaceAll('/', '-')}>{date}</time>
   </div>
+  <div class="card-title">{title}</div>
   {
     description && (
-      <p class='text-gray-600 dark:text-gray-300 overflow-hidden pt-2 line-clamp-2 w-full md:text-sm text-base md:h-12 h-14'>
+      <p class='text-gray-600 dark:text-gray-300 overflow-hidden mt-1 line-clamp-2 w-full text-sm leading-relaxed'>
         {description}
       </p>
     )
@@ -101,7 +94,7 @@ const transitionName = `post-cover-${link.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
     display: block;
   }
 
-  .article-card:is(:hover, :focus-visible) .card-meta > div {
+  .article-card:is(:hover, :focus-visible) .card-title {
     color: var(--theme-accent);
   }
 
@@ -140,7 +133,44 @@ const transitionName = `post-cover-${link.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   }
 
   .card-meta {
-    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-text);
+  }
+
+  .issue {
+    color: var(--theme-accent);
+    font-weight: 600;
+  }
+
+  .card-meta time {
+    opacity: 0.7;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-meta time::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .card-title {
+    margin-top: 4px;
+    color: var(--theme-text);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
 </style>
