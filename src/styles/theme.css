@@ -81,6 +81,7 @@ site-search dialog button {
 }
 
 html {
+  scrollbar-gutter: stable;
   transition:
     color var(--transition-base),
     background-color var(--transition-base);
