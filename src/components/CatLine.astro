@@ -1,0 +1,84 @@
+---
+interface Props {
+  urls: string[];
+  current?: string;
+}
+const { urls, current } = Astro.props;
+const trim = (path: string) => path.replace(/\/+$/, '');
+const choices = urls.filter(path => path && (!current || trim(path) !== trim(current)));
+---
+
+<div class:list={['cat-line', { closing: current }]} data-pagefind-ignore>
+  <svg width="40" height="30" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true">
+    <path class="tail" d="M24 25C34 28 38 24 36 19C35 16 32 16 33 13" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M4 27Q1 19 10 16L10 6L16 10Q19 9 22 10L28 6L27 17Q32 21 30 27Z"/>
+    <g fill="none" stroke="var(--theme-bg)" stroke-width="1.45" stroke-linecap="round">
+      <path d="M13 15q1.4 2 3 0m5 0q1.4 2 3 0"/>
+    </g>
+    <path d="M10 20q9 3 17 0" stroke="#e8895d" fill="none" stroke-width="2"/>
+  </svg>
+  <span>{current ? '这页读完啦' : '会枝过日子，小枝记故事'}</span>
+  <i aria-hidden="true"></i>
+  {choices.length > 0 && (
+    <button type="button" hidden data-cat-pick={JSON.stringify(choices)}>
+      {current ? '再翻一篇' : '随手翻翻'} <span aria-hidden="true">↗</span>
+    </button>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-cat-pick]').forEach(button => {
+    const choices: string[] = JSON.parse(button.dataset.catPick || '[]');
+    if (!choices.length) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      window.location.assign(choices[Math.floor(Math.random() * choices.length)]);
+    });
+  });
+</script>
+
+<style>
+  .cat-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--theme-text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .cat-line.closing { margin: 28px 0 0; }
+  .cat-line > svg { flex: none; margin: 0; }
+  .cat-line i {
+    flex: 1;
+    height: 1px;
+    background: var(--theme-divider);
+    margin-inline: 6px;
+  }
+  .cat-line button[hidden] { display: none; }
+  .cat-line button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 4px;
+    background: transparent;
+    color: var(--theme-accent);
+    white-space: nowrap;
+    font: inherit;
+    height: 42px;
+  }
+  .cat-line button:hover { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 480px) {
+    .cat-line { font-size: 14px; gap: 5px; }
+    .cat-line i { margin-inline: 0; }
+    .cat-line > svg { width: 32px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tail { transform-origin: 25px 25px; }
+    .cat-line:is(:hover, :focus-within) .tail { animation: flick 650ms ease-in-out; }
+    @keyframes flick {
+      30%, 75% { transform: rotate(-18deg); }
+      55% { transform: rotate(6deg); }
+    }
+  }
+</style>

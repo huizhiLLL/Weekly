@@ -4,7 +4,8 @@ import HeadPreload from '../components/HeadPreload.astro';
 import Card from '../components/Card.astro';
 import Header from '../components/Header/Header.astro';
 import { SITE } from '@/config';
-import { sortPosts } from '@/util';
+import CatLine from '../components/CatLine.astro';
+import { sortPosts, toNumericUrl } from '@/util';
 
 const posts = Object.values(import.meta.glob('./posts/*.md', { eager: true })) as any[];
 const allPosts = sortPosts(posts);
@@ -28,7 +29,8 @@ const allPosts = sortPosts(posts);
   <HeadPreload slot='head' allPosts={allPosts} />
 
   <Header />
-  <div class='home-shell mt-5 mb-12'>
+  <div class='home-shell mb-12'>
+    <CatLine urls={allPosts.map(post => post.frontmatter.numericUrl ?? toNumericUrl(post.url))} />
     <div class='home-grid'>
       {allPosts.map((post, index) => <Card post={post} priority={index <= 2} isLCP={index <= 2} />)}
     </div>

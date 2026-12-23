@@ -101,6 +101,10 @@ const transitionName = `post-cover-${link.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
     display: block;
   }
 
+  .article-card:is(:hover, :focus-visible) .card-meta > div {
+    color: var(--theme-accent);
+  }
+
   .card-image-frame {
     position: relative;
     isolation: isolate;

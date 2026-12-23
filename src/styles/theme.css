@@ -26,10 +26,10 @@
 
   /* Light Theme Colors */
   color-scheme: light;
-  --theme-bg: #fff;
-  --theme-accent: #a67c52;
+  --theme-bg: #fffcf6;
+  --theme-accent: #a14f32;
   --theme-text: #262626;
-  --theme-divider: #e6e6e6;
+  --theme-divider: #e7ded1;
   --placeholder-gradient-start: #ece9e6;
   --placeholder-gradient-end: #ffffff;
   --pagefind-ui-text: #393939;
@@ -44,10 +44,10 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --theme-accent: #e8a15a;
+  --theme-accent: #ffae86;
   --theme-text: #e7e9ea;
   --theme-divider: #555;
-  --theme-bg: #21262b;
+  --theme-bg: #242321;
   --lightense-backdrop-color: rgba(18, 18, 18, 0.78);
   --placeholder-gradient-start: #2c3e50;
   --placeholder-gradient-end: #34495e;
