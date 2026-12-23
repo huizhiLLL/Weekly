@@ -87,3 +87,11 @@ html {
     background-color var(--transition-base);
   scroll-behavior: smooth;
 }
+
+/* Respect the reader's system motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
